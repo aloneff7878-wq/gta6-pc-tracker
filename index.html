@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0d">
+<title>GTA 6 PC Community Tracker</title>
+<style>
+:root{--bg:#090b0d;--panel:#12171b;--panel2:#0d1114;--line:#273239;--green:#baff35;--text:#edf1f3;--muted:#93a0a9;--orange:#ffb454}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:26px 18px 22px;background:linear-gradient(140deg,#172126,#090b0d 75%);border-bottom:1px solid var(--line)}
+.wrap{max-width:980px;margin:auto;padding:15px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green);font-weight:800}
+h1{font-size:29px;letter-spacing:-.7px;margin:9px 0}
+h2{font-size:18px;margin:0 0 12px}
+h3{font-size:14px;line-height:1.45;margin:8px 0}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:10px}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.stat strong{font-size:15px}
+.status{color:var(--green);font-weight:800}
+.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+button,.btn{display:inline-block;background:var(--green);color:#091008;border:0;border-radius:9px;padding:11px 13px;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}
+.secondary{background:#202a30;color:var(--text);border:1px solid var(--line)}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+.feed{border-top:1px solid var(--line);padding:13px 0}
+.feed:first-child{border-top:0}
+.tag{display:inline-block;border:1px solid var(--line);background:#202a30;color:var(--green);padding:4px 7px;border-radius:6px;font-size:10px;letter-spacing:.5px;font-weight:700}
+.feed small{color:var(--muted);font-size:11px}
+.notice{border-left:3px solid var(--orange);padding-left:12px}
+.check{padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border:0}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+iframe{width:100%;border:0;border-radius:10px;background:#000}
+@media(max-width:600px){h1{font-size:25px}.wrap{padding:11px}.panel{padding:14px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="eyebrow">COMMUNITY DEVELOPMENT WATCH</div>
+<h1>GTA 6 PC TRACKER</h1>
+<p class="muted">Tracking unofficial PC-port, recompilation and related development discoveries.</p>
+<div class="status">● TRACKING DASHBOARD READY</div>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="panel">
+<div class="sectionhead">
+<h2>Latest activity feed</h2>
+<button onclick="loadFeeds()">↻ Refresh all feeds</button>
+</div>
+<p class="muted">Combined search feeds. Headlines are discovery leads, not proof of a working project.</p>
+<div id="feedStatus" class="muted">Loading feeds…</div>
+<div id="feeds"></div>
+<p class="muted notice">If a feed service is temporarily unavailable, use the direct source links below. This dashboard does not download or run game files.</p>
+</section>
+
+<section class="panel">
+<h2>Project Watch</h2>
+<p class="muted">Discover newly surfaced repositories, release activity and discussions.</p>
+<div class="btns">
+<a class="btn" href="https://github.com/search?q=GTA+VI+recompilation&type=repositories" target="_blank" rel="noopener">GitHub repos</a>
+<a class="btn secondary" href="https://github.com/search?q=GTA+VI&type=commits" target="_blank" rel="noopener">Recent commits</a>
+<a class="btn secondary" href="https://github.com/search?q=GTA+VI&type=releases" target="_blank" rel="noopener">Releases</a>
+<a class="btn secondary" href="https://github.com/search?q=GTA+6&type=issues" target="_blank" rel="noopener">Issues</a>
+<a class="btn secondary" href="https://www.reddit.com/search/?q=GTA%206%20PC%20port" target="_blank" rel="noopener">Reddit search</a>
+<a class="btn secondary" href="https://www.reddit.com/search/?q=GTA%20VI%20recompilation" target="_blank" rel="noopener">Recompilation discussion</a>
+</div>
+</section>
+
+<section class="panel">
+<h2>YouTube discovery</h2>
+<p class="muted">Search for demos, progress videos and project discussion.</p>
+<div class="btns">
+<a class="btn" href="https://www.youtube.com/results?search_query=GTA+6+PC+recompilation" target="_blank" rel="noopener">PC recompilation</a>
+<a class="btn secondary" href="https://www.youtube.com/results?search_query=GTA+6+PC+port+progress" target="_blank" rel="noopener">Progress videos</a>
+<a class="btn secondary" href="https://www.youtube.com/results?search_query=GTA+VI+reverse+engineering" target="_blank" rel="noopener">Reverse engineering</a>
+</div>
+<iframe height="315" loading="lazy" src="https://www.youtube.com/embed?listType=search&list=GTA+6+PC+port+recompilation" title="YouTube search results"></iframe>
+</section>
+
+<section class="panel">
+<h2>Hardware compatibility profile</h2>
+<div class="grid">
+<div class="stat"><small>CPU</small><strong>Intel i5-14400F</strong></div>
+<div class="stat"><small>GPU</small><strong>RTX 4060 · 8GB</strong></div>
+<div class="stat"><small>RAM</small><strong>16GB DDR5</strong></div>
+<div class="stat"><small>Platform</small><strong>Windows PC</strong></div>
+</div>
+<p class="muted">Compatibility is project-specific and unconfirmed until developers publish requirements or credible tests. 16GB RAM and 8GB VRAM may be limiting for some demanding experiments.</p>
+</section>
+
+<section class="panel">
+<h2>Evidence & safety filter</h2>
+<div class="check"><strong>Evidence:</strong> Prefer reproducible demonstrations, documented changes and verifiable project activity.</div>
+<div class="check"><strong>Unconfirmed claims:</strong> Treat social posts and videos as leads, not proof.</div>
+<div class="check"><strong>Security:</strong> Avoid suspicious executable files, password-protected archives and unofficial downloads of leaked proprietary game data.</div>
+<div class="check"><strong>Project status:</strong> Repository activity does not by itself mean a playable build exists.</div>
+</section>
+
+<section class="panel">
+<h2>Sources</h2>
+<div class="btns">
+<a class="btn secondary" href="https://news.google.com/search?q=GTA%206%20PC%20recompilation" target="_blank" rel="noopener">Google News</a>
+<a class="btn secondary" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+<a class="btn secondary" href="https://reddit.com" target="_blank" rel="noopener">Reddit</a>
+<a class="btn secondary" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+</div>
+</section>
+
+</main>
+
+<footer>Unofficial community tracker · Not affiliated with Rockstar Games</footer>
+
+<script>
+const queries=[
+{name:"GTA VI PC port / recompilation",q:"GTA 6 PC port OR recompilation OR reverse engineering"},
+{name:"GitHub projects & developer activity",q:"GTA VI recompilation GitHub OR project"},
+{name:"Gameplay & progress reports",q:"GTA 6 PC port gameplay OR video OR progress"},
+{name:"New technical developments",q:"GTA VI reverse engineering PC community"},
+{name:"VIctory and related projects",q:"GTA VI VIctory project recompilation"}
+];
+
+function esc(s){
+return String(s||"").replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function clean(s){
+let d=document.createElement('div');
+d.innerHTML=s||'';
+return d.textContent||d.innerText||'';
+}
+
+function validUrl(s){
+try{
+let u=new URL(s);
+return (u.protocol==='https:'||u.protocol==='http:')?u.href:'#';
+}catch{return '#';}
+}
+
+async function getFeed(q){
+const rss='https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en';
+const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
+const r=await fetch(api);
+if(!r.ok)throw Error();
+const j=await r.json();
+if(j.status!=='ok')throw Error();
+return j.items||[];
+}
+
+async function loadFeeds(){
+const box=document.getElementById('feeds');
+const status=document.getElementById('feedStatus');
+box.innerHTML='';
+status.textContent='Checking multiple feeds…';
+
+const settled=await Promise.allSettled(queries.map(x=>getFeed(x.q)));
+let all=[];
+
+settled.forEach((s,i)=>{
+if(s.status==='fulfilled'){
+s.value.forEach(item=>all.push({...item,queryName:queries[i].name}));
+}
+});
+
+const map=new Map();
+all.forEach(item=>{
+const t=clean(item.title).trim();
+if(!t)return;
+let k=t.toLowerCase();
+if(!map.has(k))map.set(k,item);
+});
+
+all=[...map.values()]
+.sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0))
+.slice(0,25);
+
+if(!all.length){
+status.textContent='Feeds unavailable right now. Try again or use the source links.';
+return;
+}
+
+status.textContent=`Showing ${all.length} recent unique headlines · ${settled.filter(s=>s.status==='fulfilled').length} of ${queries.length} searches responded`;
+
+box.innerHTML=all.map(item=>`
+<article class="feed">
+<div class="tag">${esc(item.queryName)}</div>
+<h3>
+<a href="${esc(validUrl(item.link))}" target="_blank" rel="noopener">
+${esc(clean(item.title))}
+</a>
+</h3>
+<small>${esc(item.pubDate?new Date(item.pubDate).toLocaleString():'Date unavailable')} · ${esc(clean(item.author||item.source||''))}</small>
+</article>
+`).join('');
+}
+
+loadFeeds();
+</script>
+
+</body>
+</html>
