@@ -1,214 +1,255 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b0d">
-<title>GTA 6 PC Community Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#150f24">
+<meta name="description" content="Unofficial community tracker for GTA 6 PC news, port and recompilation discussion, and takedown updates.">
+<meta property="og:title" content="GTA 6 PC Tracker">
+<meta property="og:description" content="Live headlines, saved links and a claim checker for GTA 6 PC news.">
+<title>GTA 6 PC Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#090b0d;--panel:#12171b;--panel2:#0d1114;--line:#273239;--green:#baff35;--text:#edf1f3;--muted:#93a0a9;--orange:#ffb454}
+:root{--bg:#150f24;--panel:#1e1733;--line:#3a2d5c;--pink:#ff5e7a;--teal:#2de2c9;--amber:#ffb86b;--text:#f6eee8;--muted:#b0a6c4}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:26px 18px 22px;background:linear-gradient(140deg,#172126,#090b0d 75%);border-bottom:1px solid var(--line)}
-.wrap{max-width:980px;margin:auto;padding:15px}
-.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green);font-weight:800}
-h1{font-size:29px;letter-spacing:-.7px;margin:9px 0}
-h2{font-size:18px;margin:0 0 12px}
-h3{font-size:14px;line-height:1.45;margin:8px 0}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin:13px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:10px}
-.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
-.stat strong{font-size:15px}
-.status{color:var(--green);font-weight:800}
-.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-button,.btn{display:inline-block;background:var(--green);color:#091008;border:0;border-radius:9px;padding:11px 13px;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}
-.secondary{background:#202a30;color:var(--text);border:1px solid var(--line)}
-a{color:var(--green);text-decoration:none}
-a:hover{text-decoration:underline}
-.feed{border-top:1px solid var(--line);padding:13px 0}
-.feed:first-child{border-top:0}
-.tag{display:inline-block;border:1px solid var(--line);background:#202a30;color:var(--green);padding:4px 7px;border-radius:6px;font-size:10px;letter-spacing:.5px;font-weight:700}
-.feed small{color:var(--muted);font-size:11px}
-.notice{border-left:3px solid var(--orange);padding-left:12px}
-.check{padding:10px 0;border-bottom:1px solid var(--line)}
-.check:last-child{border:0}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
-iframe{width:100%;border:0;border-radius:10px;background:#000}
-@media(max-width:600px){h1{font-size:25px}.wrap{padding:11px}.panel{padding:14px}.grid{grid-template-columns:1fr 1fr}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.wrap{max-width:860px;margin:auto;padding:0 16px}
+header{padding:34px 0 18px;background:linear-gradient(180deg,#2a1745 0%,var(--bg) 100%);border-bottom:4px solid var(--pink)}
+h1{font:800 clamp(40px,11vw,76px)/.92 Impact,"Arial Narrow Bold","Helvetica Neue",sans-serif;letter-spacing:-.01em;margin:0 0 10px;background:linear-gradient(90deg,var(--pink),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 10px;max-width:60ch}
+#status{font-size:14px;color:var(--teal)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav button{flex:none;background:none;border:0;color:var(--muted);font:600 14px inherit;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--panel);color:var(--text);box-shadow:inset 0 -3px var(--pink)}
+main{padding:18px 0 30px}
+section[hidden]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
+input[type=search]{flex:1;min-width:150px}
+.chip,.go{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:99px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.go{background:var(--pink);border-color:var(--pink);color:#2b0710;border-radius:8px;padding:9px 14px}
+.go:disabled{opacity:.5;cursor:wait}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:14px 0;border-top:1px solid var(--line)}
+.it h3{font-size:16px;margin:0;line-height:1.4}
+.it h3 a{color:var(--text);text-decoration:none}
+.it h3 a:hover{text-decoration:underline}
+.meta{grid-column:1;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px}
+.tg{color:var(--amber)}
+.new{color:#2b0710;background:var(--pink);border-radius:4px;padding:0 6px;font-weight:700}
+.star{grid-row:1/3;grid-column:2;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer;align-self:center;padding:4px 8px}
+.star[aria-pressed=true]{color:var(--amber)}
+.empty{color:var(--muted);padding:22px 0}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.links a{display:block;padding:14px;border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--panel);text-decoration:none;color:var(--text);border-radius:4px 12px 12px 4px}
+.links a small{display:block;color:var(--muted);font-size:13px}
+.note{border-left:4px solid var(--amber);padding:2px 0 2px 12px;color:var(--muted);font-size:14px;margin:16px 0}
+.tl{list-style:none;padding:0;margin:14px 0;border-left:2px solid var(--pink)}
+.tl li{padding:0 0 16px 16px;position:relative}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.tl time{font-weight:700;color:var(--amber);display:block;font-size:14px}
+.ck{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--teal);flex:none;margin-top:3px}
+#verdict{margin-top:14px;padding:14px;border-radius:12px;background:var(--panel);font-weight:700}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+#pcout{padding:14px;border-radius:12px;background:var(--panel);margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:26px 16px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header><div class="wrap">
+<h1>GTA 6 PC Tracker</h1>
+<p class="sub">Headlines about unofficial PC ports, recompilation work and takedowns, collected from news searches. Treat each one as a lead until it is confirmed.</p>
+<div id="status" role="status" aria-live="polite">Loading headlines…</div>
+</div></header>
 
-<header>
-<div class="wrap">
-<div class="eyebrow">COMMUNITY DEVELOPMENT WATCH</div>
-<h1>GTA 6 PC TRACKER</h1>
-<p class="muted">Tracking unofficial PC-port, recompilation and related development discoveries.</p>
-<div class="status">● TRACKING DASHBOARD READY</div>
-</div>
-</header>
+<nav aria-label="Sections"><div class="wrap" role="tablist" id="tabs">
+<button role="tab" data-t="feed" aria-selected="true">News</button>
+<button role="tab" data-t="saved" aria-selected="false">Saved <span id="sn">0</span></button>
+<button role="tab" data-t="watch" aria-selected="false">Timeline and sources</button>
+<button role="tab" data-t="verify" aria-selected="false">Check a claim</button>
+<button role="tab" data-t="pc" aria-selected="false">My PC</button>
+</div></nav>
 
 <main class="wrap">
-
-<section class="panel">
-<div class="sectionhead">
-<h2>Latest activity feed</h2>
-<button onclick="loadFeeds()">↻ Refresh all feeds</button>
+<section id="feed">
+<div class="bar">
+<input type="search" id="q" placeholder="Filter headlines" aria-label="Filter headlines">
+<select id="range" aria-label="Time range"><option value="1">Last 24 hours</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select>
+<button class="go" id="refresh">Refresh</button>
 </div>
-<p class="muted">Combined search feeds. Headlines are discovery leads, not proof of a working project.</p>
-<div id="feedStatus" class="muted">Loading feeds…</div>
-<div id="feeds"></div>
-<p class="muted notice">If a feed service is temporarily unavailable, use the direct source links below. This dashboard does not download or run game files.</p>
+<div class="bar" id="chips" aria-label="Topics"></div>
+<div id="list"></div>
+<p class="note">If every news service is unreachable, the page shows your last saved copy. This site never downloads or runs game files.</p>
 </section>
 
-<section class="panel">
-<h2>Project Watch</h2>
-<p class="muted">Discover newly surfaced repositories, release activity and discussions.</p>
-<div class="btns">
-<a class="btn" href="https://github.com/search?q=GTA+VI+recompilation&type=repositories" target="_blank" rel="noopener">GitHub repos</a>
-<a class="btn secondary" href="https://github.com/search?q=GTA+VI&type=commits" target="_blank" rel="noopener">Recent commits</a>
-<a class="btn secondary" href="https://github.com/search?q=GTA+VI&type=releases" target="_blank" rel="noopener">Releases</a>
-<a class="btn secondary" href="https://github.com/search?q=GTA+6&type=issues" target="_blank" rel="noopener">Issues</a>
-<a class="btn secondary" href="https://www.reddit.com/search/?q=GTA%206%20PC%20port" target="_blank" rel="noopener">Reddit search</a>
-<a class="btn secondary" href="https://www.reddit.com/search/?q=GTA%20VI%20recompilation" target="_blank" rel="noopener">Recompilation discussion</a>
+<section id="saved" hidden>
+<h2>Saved headlines</h2>
+<p class="sub">Stored in this browser only.</p>
+<div id="slist"></div>
+</section>
+
+<section id="watch" hidden>
+<h2>What happened so far</h2>
+<ul class="tl">
+<li><time>Nov 24, 2026</time>Take-Two sent GitHub a DMCA notice about Project Leonida, which described itself as a native PC recompile of the Xbox version. <a href="https://github.com/github/dmca/blob/master/2026/11/2026-11-24-take-two.md" target="_blank" rel="noopener">GitHub's published notice</a></li>
+<li><time>Nov 25, 2026</time>GitHub removed 3,007 repositories, forks included. <a href="https://decrypt.co/383935/take-two-hits-gta-6-pc-port-leonida-with-dmca-taking-down-3007-github-repos" target="_blank" rel="noopener">Decrypt report</a></li>
+<li><time>Nov 27, 2026</time>GitHub deleted a post praising a PS5-to-PC project after backlash. <a href="https://www.tweaktown.com/news/114930/github-deletes-post-promoting-ps5-to-pc-project-anyps5-days-after-axing-3000-gta-6-pc-port-repos/index.html" target="_blank" rel="noopener">TweakTown report</a></li>
+</ul>
+<h2>Search the sources yourself</h2>
+<div class="links">
+<a href="https://github.com/search?q=GTA+VI+recompilation&type=repositories" target="_blank" rel="noopener">GitHub repositories<small>Many are being removed</small></a>
+<a href="https://github.com/github/dmca/tree/master/2026/11" target="_blank" rel="noopener">GitHub DMCA log<small>Published takedown notices</small></a>
+<a href="https://www.reddit.com/search/?q=GTA%206%20PC%20port&sort=new" target="_blank" rel="noopener">Reddit, newest<small>Community discussion</small></a>
+<a href="https://www.youtube.com/results?search_query=GTA+6+PC+port+progress&sp=CAI%253D" target="_blank" rel="noopener">YouTube, newest<small>Demos and progress videos</small></a>
+<a href="https://news.google.com/search?q=GTA%206%20PC%20port%20when%3A7d" target="_blank" rel="noopener">Google News, 7 days<small>Wider press coverage</small></a>
 </div>
+<p class="note">Avoid password-protected archives, unknown executables and downloads of leaked game data. They are a common way to spread malware.</p>
 </section>
 
-<section class="panel">
-<h2>YouTube discovery</h2>
-<p class="muted">Search for demos, progress videos and project discussion.</p>
-<div class="btns">
-<a class="btn" href="https://www.youtube.com/results?search_query=GTA+6+PC+recompilation" target="_blank" rel="noopener">PC recompilation</a>
-<a class="btn secondary" href="https://www.youtube.com/results?search_query=GTA+6+PC+port+progress" target="_blank" rel="noopener">Progress videos</a>
-<a class="btn secondary" href="https://www.youtube.com/results?search_query=GTA+VI+reverse+engineering" target="_blank" rel="noopener">Reverse engineering</a>
-</div>
-<iframe height="315" loading="lazy" src="https://www.youtube.com/embed?listType=search&list=GTA+6+PC+port+recompilation" title="YouTube search results"></iframe>
+<section id="verify" hidden>
+<h2>Check a claim</h2>
+<p class="sub">Tick what is true about the post or video you are looking at.</p>
+<div id="cks"></div>
+<div id="verdict" role="status" aria-live="polite"></div>
 </section>
 
-<section class="panel">
-<h2>Hardware compatibility profile</h2>
-<div class="grid">
-<div class="stat"><small>CPU</small><strong>Intel i5-14400F</strong></div>
-<div class="stat"><small>GPU</small><strong>RTX 4060 · 8GB</strong></div>
-<div class="stat"><small>RAM</small><strong>16GB DDR5</strong></div>
-<div class="stat"><small>Platform</small><strong>Windows PC</strong></div>
-</div>
-<p class="muted">Compatibility is project-specific and unconfirmed until developers publish requirements or credible tests. 16GB RAM and 8GB VRAM may be limiting for some demanding experiments.</p>
+<section id="pc" hidden>
+<h2>My PC</h2>
+<p class="sub">Keep your specs here to compare against requirements once official or credible numbers exist. None are confirmed yet.</p>
+<form id="pcf">
+<label>Processor<input name="cpu" placeholder="Your CPU"></label>
+<label>Graphics card<input name="gpu" placeholder="Your GPU"></label>
+<label>Memory<select name="ram"><option value="">Choose</option><option>8 GB</option><option>16 GB</option><option>32 GB</option><option>64 GB</option></select></label>
+<label>Video memory<select name="vram"><option value="">Choose</option><option>4 GB</option><option>6 GB</option><option>8 GB</option><option>12 GB</option><option>16 GB or more</option></select></label>
+<button class="go" type="submit" style="align-self:end">Save my specs</button>
+</form>
+<div id="pcout" role="status" aria-live="polite"></div>
 </section>
-
-<section class="panel">
-<h2>Evidence & safety filter</h2>
-<div class="check"><strong>Evidence:</strong> Prefer reproducible demonstrations, documented changes and verifiable project activity.</div>
-<div class="check"><strong>Unconfirmed claims:</strong> Treat social posts and videos as leads, not proof.</div>
-<div class="check"><strong>Security:</strong> Avoid suspicious executable files, password-protected archives and unofficial downloads of leaked proprietary game data.</div>
-<div class="check"><strong>Project status:</strong> Repository activity does not by itself mean a playable build exists.</div>
-</section>
-
-<section class="panel">
-<h2>Sources</h2>
-<div class="btns">
-<a class="btn secondary" href="https://news.google.com/search?q=GTA%206%20PC%20recompilation" target="_blank" rel="noopener">Google News</a>
-<a class="btn secondary" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-<a class="btn secondary" href="https://reddit.com" target="_blank" rel="noopener">Reddit</a>
-<a class="btn secondary" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
-</div>
-</section>
-
 </main>
-
-<footer>Unofficial community tracker · Not affiliated with Rockstar Games</footer>
+<footer>Unofficial community tracker. Not affiliated with Rockstar Games or Take-Two.</footer>
 
 <script>
-const queries=[
-{name:"GTA VI PC port / recompilation",q:"GTA 6 PC port OR recompilation OR reverse engineering"},
-{name:"GitHub projects & developer activity",q:"GTA VI recompilation GitHub OR project"},
-{name:"Gameplay & progress reports",q:"GTA 6 PC port gameplay OR video OR progress"},
-{name:"New technical developments",q:"GTA VI reverse engineering PC community"},
-{name:"VIctory and related projects",q:"GTA VI VIctory project recompilation"}
+const $=s=>document.querySelector(s);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dec=s=>{const t=document.createElement('textarea');t.innerHTML=s||'';return t.value};
+const safe=u=>{try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:'#'}catch{return '#'}};
+const TOPICS=[
+ {tag:'Port and recompilation',q:'GTA 6 PC port OR recompilation OR "reverse engineering"'},
+ {tag:'Takedowns',q:'GTA 6 PC port DMCA OR takedown OR GitHub'},
+ {tag:'Official PC release',q:'GTA 6 PC release Rockstar official'},
+ {tag:'Performance',q:'GTA 6 PC requirements OR benchmark OR performance'}
 ];
+let items=[],tag='',timer;
+const prevVisit=LS('g6t.visit')||0;
 
-function esc(s){
-return String(s||"").replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
+// Safari cannot parse "YYYY-MM-DD HH:MM:SS", so convert it to ISO first.
+const pd=s=>{const d=new Date(/^\d{4}-\d\d-\d\d \d/.test(s||'')?s.replace(' ','T')+'Z':s);return +d||0};
+const tf=(u,ms=9000)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal})};
+const split=t=>{const i=t.lastIndexOf(' - ');return i>0?[t.slice(0,i),t.slice(i+3)]:[t,'']};
+
+async function getTopic(q){
+ const u='https://news.google.com/rss/search?q='+encodeURIComponent(q+' when:30d')+'&hl=en-US&gl=US&ceid=US:en';
+ try{
+  const r=await tf('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));
+  const j=await r.json(); if(j.status!=='ok')throw 0;
+  return j.items.map(i=>({t:i.title,l:i.link,d:pd(i.pubDate)}));
+ }catch{
+  const r=await tf('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
+  const x=new DOMParser().parseFromString(await r.text(),'text/xml');
+  const g=(n,s)=>n.querySelector(s)?.textContent||'';
+  return [...x.querySelectorAll('item')].map(n=>({t:g(n,'title'),l:g(n,'link'),d:pd(g(n,'pubDate'))}));
+ }
 }
 
-function clean(s){
-let d=document.createElement('div');
-d.innerHTML=s||'';
-return d.textContent||d.innerText||'';
+async function load(force){
+ const btn=$('#refresh'),st=$('#status'),c=LS('g6t.cache');
+ if(c&&c.items){items=c.items;paint();if(!force&&Date.now()-c.t<6e5){stamp(c.t);return}}
+ btn.disabled=true;st.textContent='Updating headlines…';
+ const res=await Promise.allSettled(TOPICS.map(x=>getTopic(x.q)));
+ const map=new Map();
+ res.forEach((r,i)=>{if(r.status!=='fulfilled')return;r.value.forEach(o=>{
+  const [t,s]=split(dec(o.t).trim());if(!t)return;
+  const k=t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const e=map.get(k);
+  if(e){if(!e.tags.includes(TOPICS[i].tag))e.tags.push(TOPICS[i].tag)}
+  else map.set(k,{k,t,s,l:safe(o.l),d:o.d,tags:[TOPICS[i].tag]});
+ })});
+ const all=[...map.values()].sort((a,b)=>b.d-a.d).slice(0,80);
+ btn.disabled=false;
+ if(!all.length){
+  st.textContent=items.length?'News services are unreachable. Showing your last saved copy from '+new Date(c.t).toLocaleString()+'.':'News services are unreachable. Check your connection, then press Refresh.';
+  return;
+ }
+ items=all;LS('g6t.cache',{t:Date.now(),items:all});LS('g6t.visit',Date.now());
+ paint();stamp(Date.now(),res.filter(r=>r.status==='fulfilled').length);
 }
-
-function validUrl(s){
-try{
-let u=new URL(s);
-return (u.protocol==='https:'||u.protocol==='http:')?u.href:'#';
-}catch{return '#';}
+function stamp(t,ok){
+ const n=items.filter(i=>i.d>prevVisit).length;
+ $('#status').textContent=`Updated ${new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}. ${items.length} headlines`+(prevVisit&&n?`, ${n} new since your last visit.`:'.')+(ok!==undefined&&ok<TOPICS.length?` ${ok} of ${TOPICS.length} searches responded.`:'');
 }
-
-async function getFeed(q){
-const rss='https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-US&gl=US&ceid=US:en';
-const api='https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(rss);
-const r=await fetch(api);
-if(!r.ok)throw Error();
-const j=await r.json();
-if(j.status!=='ok')throw Error();
-return j.items||[];
+const ago=ms=>{if(!ms)return 'date unknown';const m=(Date.now()-ms)/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' hr ago':Math.round(m/1440)+' days ago'};
+const saved=()=>LS('g6t.saved')||[];
+function row(i,sv){
+ const on=sv.some(s=>s.k===i.k);
+ return `<article class="it"><h3><a href="${esc(i.l)}" target="_blank" rel="noopener">${esc(i.t)}</a></h3>
+ <button class="star" data-k="${esc(i.k)}" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save headline'}">${on?'★':'☆'}</button>
+ <div class="meta">${i.d>prevVisit&&prevVisit?'<span class="new">New</span>':''}<span>${esc(i.s||'Source unknown')}</span><span>${ago(i.d)}</span><span class="tg">${esc((i.tags||[]).join(', '))}</span></div></article>`;
 }
-
-async function loadFeeds(){
-const box=document.getElementById('feeds');
-const status=document.getElementById('feedStatus');
-box.innerHTML='';
-status.textContent='Checking multiple feeds…';
-
-const settled=await Promise.allSettled(queries.map(x=>getFeed(x.q)));
-let all=[];
-
-settled.forEach((s,i)=>{
-if(s.status==='fulfilled'){
-s.value.forEach(item=>all.push({...item,queryName:queries[i].name}));
+function paint(){
+ const sv=saved(),q=$('#q').value.toLowerCase(),days=+$('#range').value;
+ $('#sn').textContent=sv.length;
+ $('#chips').innerHTML=['All topics',...TOPICS.map(t=>t.tag)].map((t,i)=>`<button class="chip" data-tag="${i?esc(t):''}" aria-pressed="${(i?t:'')===tag}">${esc(t)}</button>`).join('');
+ const cut=Date.now()-days*864e5;
+ const f=items.filter(i=>(!i.d||i.d>cut)&&(!tag||i.tags.includes(tag))&&(!q||(i.t+' '+i.s).toLowerCase().includes(q)));
+ $('#list').innerHTML=f.length?f.map(i=>row(i,sv)).join(''):'<p class="empty">No headlines match. Widen the time range or clear the filter.</p>';
+ $('#slist').innerHTML=sv.length?sv.map(i=>row(i,sv)).join(''):'<p class="empty">Nothing saved yet. Press the star on a headline to keep it here.</p>';
 }
+document.addEventListener('click',e=>{
+ const s=e.target.closest('.star');
+ if(s){const k=s.dataset.k;let sv=saved();
+  if(sv.some(x=>x.k===k))sv=sv.filter(x=>x.k!==k);
+  else{const it=items.find(x=>x.k===k);if(it)sv.unshift(it)}
+  LS('g6t.saved',sv);paint();return}
+ const c=e.target.closest('.chip');
+ if(c){tag=c.dataset.tag;paint()}
+});
+$('#q').addEventListener('input',paint);
+$('#range').addEventListener('change',paint);
+$('#refresh').addEventListener('click',()=>load(true));
+
+// Tabs
+$('#tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-t]');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.t);
+ scrollTo(0,0);
 });
 
-const map=new Map();
-all.forEach(item=>{
-const t=clean(item.title).trim();
-if(!t)return;
-let k=t.toLowerCase();
-if(!map.has(k))map.set(k,item);
+// Claim checker
+const CK=['Shows real gameplay or a live demo, not edited clips or renders','Source code or commits are public and can be checked','At least two independent outlets or developers confirm it','The author is identifiable and has a track record','It asks for no password-protected archive and no unknown executable'];
+$('#cks').innerHTML=CK.map((t,i)=>`<label class="ck"><input type="checkbox" data-i="${i}"><span style="color:var(--text);font-size:16px">${esc(t)}</span></label>`).join('');
+$('#cks').addEventListener('change',()=>{
+ const n=document.querySelectorAll('#cks input:checked').length;
+ $('#verdict').textContent=n<=1?`${n} of 5: unverified lead. Do not rely on it.`:n<=3?`${n} of 5: plausible. Keep watching for confirmation.`:`${n} of 5: well supported. Still check the original source.`;
 });
+$('#verdict').textContent='0 of 5: tick the checks that apply.';
 
-all=[...map.values()]
-.sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0))
-.slice(0,25);
+// My PC
+const pcShow=()=>{const p=LS('g6t.pc');$('#pcout').textContent=p&&(p.cpu||p.gpu||p.ram||p.vram)?`Saved: ${p.cpu||'CPU not set'}, ${p.gpu||'GPU not set'}, ${p.ram||'RAM not set'} memory, ${p.vram||'VRAM not set'} video memory. No official requirements exist yet, so there is nothing to compare against.`:'No specs saved yet.'};
+$('#pcf').addEventListener('submit',e=>{e.preventDefault();LS('g6t.pc',Object.fromEntries(new FormData(e.target)));pcShow()});
+(()=>{const p=LS('g6t.pc');if(p)for(const k in p)if($('#pcf')[k])$('#pcf')[k].value=p[k];pcShow()})();
 
-if(!all.length){
-status.textContent='Feeds unavailable right now. Try again or use the source links.';
-return;
-}
-
-status.textContent=`Showing ${all.length} recent unique headlines · ${settled.filter(s=>s.status==='fulfilled').length} of ${queries.length} searches responded`;
-
-box.innerHTML=all.map(item=>`
-<article class="feed">
-<div class="tag">${esc(item.queryName)}</div>
-<h3>
-<a href="${esc(validUrl(item.link))}" target="_blank" rel="noopener">
-${esc(clean(item.title))}
-</a>
-</h3>
-<small>${esc(item.pubDate?new Date(item.pubDate).toLocaleString():'Date unavailable')} · ${esc(clean(item.author||item.source||''))}</small>
-</article>
-`).join('');
-}
-
-loadFeeds();
+paint();load(false);
+setInterval(()=>{if(!document.hidden)load(true)},6e5);
 </script>
-
 </body>
 </html>
